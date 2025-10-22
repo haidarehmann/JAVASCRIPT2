@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: sans-serif;
+        margin: 20px;
+        text-align: left;
+    }
+    .input-box{
+    padding: 5px 10px;
+    margin-top: 20px;
+    background-color: rgb(235, 172, 235);
+    color: black;
+    border: none;
+   }
+   .add-btn{
+    background-color: gray;
+    color: black;
+   
+   }
+   .item-list{
+           padding: 10px ;
+           
+   }
+   .delete-btn{
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+   }
+.li{
+    margin: 10px;
+}
+</style>
+<body>
+    <input type="text"  class="input-box"  placeholder="Enter an item">
+    <button class="add-btn">Add</button>
+        <ul class="item-list">
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Grapes</li>
+            <li>Orange</li>
+            <li>mango</li>
+    </ul>
+</body>
+<script>
+     const input = document.querySelector('.input-box');
+     const button = document.querySelector('.add-btn');
+     const ul = document.querySelector('.item-list');
+    
+     button.addEventListener('click',() =>{
+     const value = inputvalue.trim();
+     })
+      
+    const deletebtn= addEventListener('.button');
+    deletebtn.classlist.add('.deletebtn');
+
+    deletebtn.addEventListener('click' , () =>{
+      li.remove();
+    });
+    li.appendChild(deletebtn);
+    ul.appendChild(li);
+
+    
+</script>
+</html>

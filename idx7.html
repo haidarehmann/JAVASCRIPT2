@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Manipulation Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      transition: background-color 0.5s;
+    }
+    #colorBtn, #addBtn {
+      margin-top: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    li {
+      background-color: #eee;
+      margin: 5px 0;
+      padding: 8px;
+      cursor: pointer;
+    }
+    li:hover {
+      background-color: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>DOM Manipulation Example</h2>
+
+  <!-- Button to change background color -->
+  <button id="colorBtn">Change Background Color</button>
+
+  <hr>
+
+  <!-- Input field to add to list -->
+  <input type="text" id="itemInput" placeholder="Enter item...">
+  <button id="addBtn">Add to List</button>
+
+  <!-- List to display added items -->
+  <ul id="itemList"></ul>
+
+  <script>
+    // Get references to DOM elements
+    const colorBtn = document.getElementById('colorBtn');
+    const addBtn = document.getElementById('addBtn');
+    const itemInput = document.getElementById('itemInput');
+    const itemList = document.getElementById('itemList');
+
+    // 🔄 DOM Manipulation: Change background color on button click
+    colorBtn.addEventListener('click', () => {
+      document.body.style.backgroundColor = getRandomColor();
+    });
+
+    // 🧠 Helper function to get random color
+    function getRandomColor() {
+      const colors = ['#f4a261', '#2a9d8f', '#e76f51', '#264653', '#a8dadc'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // ➕ DOM Manipulation: Add item to list
+    addBtn.addEventListener('click', () => {
+      const text = itemInput.value.trim();
+      if (text !== '') {
+        const li = document.createElement('li'); // Create new list item
+        li.textContent = text; // Set text
+        itemList.appendChild(li); // Add to the DOM
+
+        // ❌ DOM Manipulation: Remove item when clicked
+        li.addEventListener('click', () => {
+          itemList.removeChild(li);
+        });
+
+        itemInput.value = ''; // Clear input
+      }
+    });
+
+    // Optional: Pressing Enter also adds to list
+    itemInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        addBtn.click();
+      }
+    });
+  </script>
+
+</body>
+</html>

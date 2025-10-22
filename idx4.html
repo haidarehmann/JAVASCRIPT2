@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+
+    form input {
+      margin-right: 10px;
+    }
+
+    table {
+      margin-top: 20px;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: left;
+    }
+
+    .delete-btn {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Add Entry</h2>
+  <form id="entryForm">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="number" id="age" placeholder="Age" required>
+    <input type="text" id="city" placeholder="City" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <table id="entryTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+        <!--Rows will be aded-->
+    </tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById('entryForm');
+    const tableBody = document.querySelector('#entryTable tbody');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      
+      const name = document.getElementById('name').value;
+      const age = document.getElementById('age').value;
+      const city = document.getElementById('city').value;
+
+      const newRow = document.createElement('tr');
+
+      newRow.innerHTML = `
+        <td>${name}</td>
+        <td>${age}</td>
+        <td>${city}</td>
+        <td><button class="delete-btn">Delete</button></td>
+      `;
+
+      
+      newRow.querySelector('.delete-btn').addEventListener('click', function() {
+        newRow.remove();
+      });
+
+      tableBody.appendChild(newRow);
+    
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
